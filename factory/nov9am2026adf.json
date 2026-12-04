@@ -1,0 +1,16 @@
+{
+	"name": "nov9am2026adf",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "ff157ea4-c4ab-4386-826f-94d0f0d211b2",
+		"tenantId": "bcb085e1-b268-455c-8b1d-b3b94a512498"
+	}
+}
