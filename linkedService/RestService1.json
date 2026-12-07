@@ -1,0 +1,13 @@
+{
+	"name": "RestService1",
+	"properties": {
+		"description": "connecting to rest api linked service",
+		"annotations": [],
+		"type": "RestService",
+		"typeProperties": {
+			"url": "https://jsonplaceholder.typicode.com/posts",
+			"enableServerCertificateValidation": true,
+			"authenticationType": "Anonymous"
+		}
+	}
+}
