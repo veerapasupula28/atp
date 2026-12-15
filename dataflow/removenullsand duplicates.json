@@ -1,0 +1,67 @@
+{
+	"name": "removenullsand duplicates",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "input_DS",
+						"type": "DatasetReference"
+					},
+					"name": "nullsdata"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "output_DS",
+						"type": "DatasetReference"
+					},
+					"name": "sinkdata"
+				}
+			],
+			"transformations": [
+				{
+					"name": "filterdata",
+					"description": "filter null rows"
+				},
+				{
+					"name": "aggregate1"
+				},
+				{
+					"name": "select1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          customer_id as string,",
+				"          Customer_name as string,",
+				"          Email_id as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> nullsdata",
+				"nullsdata filter(!isNull(customer_id) && !isNull(Customer_name) && !isNull(Email_id)) ~> filterdata",
+				"filterdata aggregate(groupBy(customer_id,",
+				"          Customer_name,",
+				"          Email_id),",
+				"     min = min(customer_id)) ~> aggregate1",
+				"aggregate1 select(mapColumn(",
+				"          customer_id,",
+				"          Customer_name,",
+				"          Email_id",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> select1",
+				"select1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sinkdata"
+			]
+		}
+	}
+}
