@@ -51,7 +51,7 @@
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false) ~> orderdata",
 				"customerdata, orderdata exists(customerdata@{Cust ID} == orderdata@{Cust Id},",
-				"     negate:true,",
+				"     negate:false,",
 				"     broadcast: 'auto')~> existsdata",
 				"existsdata sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
