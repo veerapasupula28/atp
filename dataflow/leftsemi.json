@@ -1,0 +1,66 @@
+{
+	"name": "leftsemi",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "customer_DS",
+						"type": "DatasetReference"
+					},
+					"name": "customerdata"
+				},
+				{
+					"dataset": {
+						"referenceName": "order_DS",
+						"type": "DatasetReference"
+					},
+					"name": "orderdata"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "leftanti_DS",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "existsdata"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          {Cust Name} as string,",
+				"          {Cust ID} as string,",
+				"          City as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> customerdata",
+				"source(output(",
+				"          {Order id} as string,",
+				"          {Cust Id} as string,",
+				"          Product as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> orderdata",
+				"customerdata, orderdata exists(customerdata@{Cust ID} == orderdata@{Cust Id},",
+				"     negate:true,",
+				"     broadcast: 'auto')~> existsdata",
+				"existsdata sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sink1"
+			]
+		}
+	}
+}
